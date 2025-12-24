@@ -151,7 +151,7 @@ def read_config_csv():
     taille_classes = []
     nom_joueur_classes = []
 
-    f = open("config.txt", "r")
+    f = open("config.txt", "r", encoding="utf-8")
     joueurs = f.read().split("\n")
 
     for i in range(1,len(joueurs)-1):
@@ -203,7 +203,7 @@ def build_boucle_csv(boucle, index_classes, nom_classes, nom_joueur_classes):
     cible = nom_joueur_classes[id_classe_cible][0]
     texte += joueur + "," + cible + "\n" if not INFO_CLASSE else joueur + "|" + nom_classes[id_classe_joueur] + "," + cible + "|" + nom_classes[id_classe_cible] + "\n"
     
-    f = open("boucle.txt", "w")
+    f = open("boucle.txt", "w", encoding="utf-8")
     f.write(texte)
     f.close()
 

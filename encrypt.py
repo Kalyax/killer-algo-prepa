@@ -25,16 +25,16 @@ try:
     encrypt_f = None
     choix = input("Ecrivez 1 pour chiffrer la boucle ou 2 pour la déchiffrer: ")
     if choix == "1":
-        boucle_f = open("boucle.txt", "r")
-        encrypt_f = open("encrypt.txt", "w")
+        boucle_f = open("boucle.txt", "r", encoding="utf-8")
+        encrypt_f = open("encrypt.txt", "w", encoding="utf-8")
         boucle = boucle_f.read().encode("ascii")
         boucle_encrypt = f.encrypt(boucle)
         encrypt_f.write(boucle_encrypt.decode("utf-8"))
         os.remove("boucle.txt")
         print("La boucle a été chiffrée dans le fichier encrypt.txt avec le mot de passe donné. Le fichier boucle.txt a été supprimé")
     elif choix == "2":
-        boucle_f = open("boucle.txt", "w")
-        encrypt_f = open("encrypt.txt", "r")
+        boucle_f = open("boucle.txt", "w", encoding="utf-8")
+        encrypt_f = open("encrypt.txt", "r", encoding="utf-8")
         boucle_encrypt = encrypt_f.read().encode("ascii")
         boucle = f.decrypt(boucle_encrypt)
         boucle_f.write(boucle.decode("utf-8"))

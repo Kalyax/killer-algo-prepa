@@ -9,7 +9,7 @@ def read_boucle_csv():
     - nom_classes : liste de classe
     - couples_classes : liste de liste où chaque liste correspond aux couples (Joueur,Cible) de chaque classe
     """
-    f = open("boucle.txt", "r")
+    f = open("boucle.txt", "r", encoding="utf-8")
     cartes = f.read().split("\n")
 
     nom_classes = []
@@ -79,7 +79,7 @@ def write_cards (tex, nom_classes, couples_classes):
             tex.write("\\oddsidemargin=0pt \n")
 
 
-tex = open("cartes.tex", "w")
+tex = open("cartes.tex", "w", encoding="utf-8")
 
 #On écrit l'entête nécessaire au fichier LaTeX
 tex.write("""\\documentclass[a4paper,10pt]{letter}
